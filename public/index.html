@@ -60,7 +60,7 @@ section{scroll-margin-top:24px}
 .logo{display:flex;align-items:center;min-height:44px;flex:none}
 .logo img{width:119px;filter:brightness(0) invert(1)}
 nav{display:flex;align-items:center;gap:clamp(20px,2.6vw,40px)}
-nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:1rem;font-weight:500}
+nav a:not(.btn){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none;font-size:1rem;font-weight:500}
 nav .btn{min-height:48px;padding:0 20px;font-size:1rem}
 .head :focus-visible,.hero :focus-visible,#people :focus-visible{outline-color:#fff}
 
@@ -279,6 +279,13 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   .bar,.bar.on,.p img,.cap{transition:none!important}
   .hero picture img,.track>.fill,.track>.fill>svg{animation:none!important}
 }
+
+/* small phones held sideways: keep words and button clear of the rider */
+@media(max-width:800px) and (max-height:500px) and (orientation:landscape){
+  .hero .act .btn{width:auto}
+  .hero h1{font-size:1.75rem}
+  .hero p{max-width:min(24em,50vw);line-height:1.4}
+}
 </style>
 </head>
 <body>
@@ -367,7 +374,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
         </div>
         <figure class="stop s1" style="--x:78;--y:13;--sw:37;--sh:46">
           <img loading="lazy" src="assets/smelter-pot-758.jpg" width="758" height="1044" alt="A rusty copper smelter pot hanging from a timber frame at the ranch">
-          <figcaption><small>At the ranch</small><h3>The old smelter pot</h3><p>A piece of Arizona copper mining, right here in the yard.</p></figcaption>
+          <figcaption><small>At the ranch</small><h3>The old smelter pot</h3><p>A piece of Arizona’s copper mining history.</p></figcaption>
         </figure>
         <figure class="stop s2" style="--x:143;--y:28;--sw:64;--sh:41">
           <img loading="lazy" src="assets/creek-ride-1600.jpg" srcset="assets/creek-ride-800.jpg 800w, assets/creek-ride-1600.jpg 1600w" sizes="(min-width:900px) 60vw, 85vw" width="1600" height="900" alt="Riders coming up from the creek through green trees">
