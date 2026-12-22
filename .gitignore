@@ -1,0 +1,6 @@
+.DS_Store
+.claude/
+.wrangler/
+node_modules/
+source-photos/
+photo-picks.jpg
