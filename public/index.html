@@ -32,7 +32,7 @@
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --gutter:clamp(20px,5vw,96px);
   --wide:1360px;
-  --gap:clamp(80px,11vw,168px);
+  --gap:clamp(52px,5.4vw,84px);
   --ease:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box}
@@ -59,10 +59,47 @@ section{scroll-margin-top:24px}
 .head .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .logo{display:flex;align-items:center;min-height:44px;flex:none}
 .logo img{width:119px;filter:brightness(0) invert(1)}
-nav{display:flex;align-items:center;gap:clamp(20px,2.6vw,40px)}
+nav{display:flex;align-items:center;gap:clamp(18px,1.75vw,32px)}
 nav a:not(.btn){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none;font-size:1rem;font-weight:500}
+nav a{white-space:nowrap}
 nav .btn{min-height:48px;padding:0 20px;font-size:1rem}
 .head :focus-visible,.hero :focus-visible,#people :focus-visible{outline-color:#fff}
+
+nav .top[aria-current]{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
+@media(max-width:1239px){nav .top{display:none!important}nav{gap:12px}}
+@media(min-width:1240px){nav .burger{display:none}}
+
+/* menu button and menu */
+.burger{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 16px;border:0;border-radius:12px;background:rgba(20,22,18,.5);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);color:#fff;font:600 1rem/1 var(--sans);cursor:pointer;touch-action:manipulation}
+.ham{width:22px;height:16px;flex:none}
+#menu{position:fixed;inset:0 0 0 auto;width:min(100%,480px);height:100dvh;max-width:none;max-height:none;margin:0;padding:12px max(min(var(--gutter),36px),env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) min(var(--gutter),36px);border:0;background:#1d1f1b;color:#fff;overflow-y:auto;overscroll-behavior:contain}
+#menu[open]{display:flex;flex-direction:column;animation:menu-in .4s var(--ease)}
+@keyframes menu-in{from{transform:translateX(48px);opacity:0}}
+#menu::backdrop{background:rgba(20,22,18,.6)}
+html:has(#menu[open]){overflow:hidden}
+#menu :focus-visible{outline-color:#fff}
+.menu-top{display:flex;align-items:center;justify-content:space-between;flex:none}
+.menu-top img{width:119px;filter:brightness(0) invert(1)}
+.menu-top .burger{background:none}
+#menu ul{position:relative;flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding-block:16px}
+#menu li{position:relative}
+/* dotted trail between the stops */
+#menu li+li::before{content:"";position:absolute;left:18px;top:calc(-50% + 14px);height:calc(100% - 28px);border-left:4px dotted #8a8d84}
+#menu li::after{content:"";position:absolute;left:15px;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#fff}
+#menu li:has(.shoe)::after{display:none}
+#menu .shoe{position:absolute;left:0;top:calc(50% - 20px);width:40px;height:40px;box-shadow:0 0 0 5px #1d1f1b;z-index:1}
+#menu .shoe svg{width:22px;height:22px}
+#menu li a{display:flex;align-items:center;min-height:clamp(48px,8.4svh,68px);padding-left:54px;font:400 clamp(1rem,5vw,1.4375rem)/1.15 var(--serif);text-decoration:none}
+#menu li a[aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:7px}
+@media(hover:hover){#menu li a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}}
+#menu .btn{flex:none;width:100%}
+@media(max-height:500px){
+  #menu{width:min(100%,680px);padding-top:4px;padding-bottom:12px}
+  .menu-top img{width:88px}
+  #menu ul{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-content:center;padding-block:4px}
+  #menu li+li::before{display:none}
+  #menu li a{min-height:48px;padding-left:50px;font-size:1.0625rem}
+}
 
 /* landing */
 .hero{position:relative;display:flex;align-items:center;min-height:max(94svh,560px);padding:128px 0 56px;overflow:hidden;background:#1d1f1b;color:#fff}
@@ -123,6 +160,35 @@ h1{font-size:clamp(3.25rem,5.4vw,5.25rem);line-height:1.02;max-width:10.2em}
   .side{padding-top:8px;align-content:start}
 }
 
+/* the S trail: from the landing photo, past the reviews, to the rides. Script draws the line */
+.intro-ride{position:relative}
+.intro-ride section{position:relative;z-index:1}
+.s-trail{position:absolute;inset:0 0 auto;height:var(--sh,0);pointer-events:none;view-timeline:--s block;view-timeline-inset:50%}
+.s-trail svg{display:block;width:100%;height:var(--sh,0)}
+.s-line{position:absolute;inset:0;color:#bdbdb4}
+.s-fill{position:absolute;inset:0;overflow:hidden;color:var(--accent)}
+.s-rider{position:absolute;top:-24px;left:-24px;z-index:3;transform:var(--end)}
+.s-rider .shoe{box-shadow:0 0 0 5px var(--paper)}
+.s-trail:not(.drawn){display:none}
+.s-trail{z-index:2}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .s-fill{animation:drop linear both;animation-timeline:--s}
+  .s-fill>div{animation:hold linear both;animation-timeline:--s}
+  .s-rider{animation:s-walk linear both;animation-timeline:--s}
+}}
+@media(max-width:999px){
+  .score,.quotes .lead{margin-right:70px}
+  .side{margin-left:70px}
+  .quotes{gap:112px}
+  #reviews{padding-bottom:calc(var(--gap) + 28px)}
+}
+@media(min-width:600px) and (max-width:999px){
+  .quotes{gap:136px}
+}
+@media(max-width:899px){.rides-head{padding-right:70px}}
+@media(min-width:900px) and (max-width:1239px){#services .rides-head p{max-width:14em}}
+@media(min-width:1000px){#reviews{padding-block:calc(var(--gap) + 16px) calc(var(--gap) + 52px)}}
+
 /* rides: three panels that open into one photo */
 .rides-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 48px}
 .rides-head p{max-width:25em;color:var(--muted)}
@@ -164,13 +230,13 @@ h1{font-size:clamp(3.25rem,5.4vw,5.25rem);line-height:1.02;max-width:10.2em}
 .fill{color:var(--accent)}
 /* down the page: phones, tablets, and browsers without scroll animation */
 .trail{padding-block:var(--gap)}
-.track{position:relative;margin-top:44px;padding-left:64px;view-timeline:--down block;view-timeline-inset:50%}
+.track{position:relative;padding-left:64px;view-timeline:--down block;view-timeline-inset:50%}
 .track>.line,.track>.fill{position:absolute;left:10px;top:0;width:28px;height:100%}
 .track>.fill{overflow:hidden}
 .track svg.slim{display:block;width:28px;height:100%}
 .guide{position:absolute;left:0;top:0;height:100%;z-index:2}
 .guide .shoe{position:sticky;top:calc(50svh - 24px)}
-.stop+.stop{margin-top:60px}
+.stop+.stop{margin-top:44px}
 .stop img{aspect-ratio:4/3}
 .s1{margin-top:36px}
 .s1 img{object-position:50% 62%}
@@ -183,13 +249,13 @@ h1{font-size:clamp(3.25rem,5.4vw,5.25rem);line-height:1.02;max-width:10.2em}
   @keyframes hold{from{transform:translateY(100%)}}
 }
 /* sideways: the page holds still and you ride along. Script adds .ride and the sizes */
-.ride .trail{height:var(--long);padding:0;view-timeline:--ride block}
-.ride .frame{position:sticky;top:0;height:var(--h);overflow:hidden}
+.ride .trail{height:var(--long);padding:0;view-timeline:--ride block;view-timeline-inset:calc(var(--u)*6.5)}
+.ride .frame{position:sticky;top:calc(var(--u)*6.5);height:var(--h);overflow:hidden}
 .ride .frame>.wrap{position:static;max-width:none;padding:0}
-.ride .over{display:block;position:absolute;top:0;left:0;height:100%}
+.ride .over{display:block;position:absolute;top:calc(var(--u)*-6);left:0;height:calc(var(--u)*100)}
 .ride .move>svg{display:block;width:var(--w);height:100%}
 .ride .done{width:50%;overflow:hidden;color:var(--accent)}
-.ride .track{position:absolute;top:0;left:0;width:var(--w);height:100%;margin:0;padding:0}
+.ride .track{position:absolute;top:calc(var(--u)*-6);left:0;width:var(--w);height:calc(var(--u)*100);margin:0;padding:0}
 .ride .track>.line,.ride .track>.fill,.ride .guide{display:none}
 .ride .move{animation:along linear both;animation-timeline:--ride;animation-range:contain 0% contain 100%}
 .ride .top-text{position:absolute;left:calc(var(--u)*8);top:calc(var(--u)*24);width:calc(var(--u)*56)}
@@ -197,11 +263,11 @@ h1{font-size:clamp(3.25rem,5.4vw,5.25rem);line-height:1.02;max-width:10.2em}
 .ride .stop{position:absolute;display:block;margin:0;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--sw))}
 .ride .stop img{aspect-ratio:auto;height:calc(var(--u)*var(--sh))}
 .ride .stop figcaption{margin-top:14px}
-.ride .rider{position:absolute;z-index:3;top:-24px;left:calc(50% - 24px);animation:bob linear both;animation-timeline:--ride;animation-range:contain 0% contain 100%}
+.ride .rider{position:absolute;z-index:3;top:calc(var(--u)*-6 - 24px);left:calc(50% - 24px);animation:bob linear both;animation-timeline:--ride;animation-range:contain 0% contain 100%}
 
 /* mini gallery */
 #people{padding-block:var(--gap);background:var(--ink);color:#fff}
-#people{padding-block:clamp(72px,8vw,120px)}
+#people{padding-block:clamp(52px,5vw,80px)}
 .people-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 48px}
 .people-head p{max-width:25em}
 #people .link{text-decoration-color:#fff}
@@ -243,7 +309,8 @@ h1{font-size:clamp(3.25rem,5.4vw,5.25rem);line-height:1.02;max-width:10.2em}
 .visit{display:grid;gap:44px;padding-top:clamp(36px,5vw,72px)}
 #contact .pic img{aspect-ratio:4/3;object-fit:cover;border-radius:16px}
 .visit .lead{margin:18px 0 26px;max-width:30em;font-size:clamp(1.125rem,1.5vw,1.3125rem)}
-address{font-style:normal;margin-top:28px}
+address{font-style:normal;margin-top:28px;scroll-margin-top:32px}
+#talk{scroll-margin-top:48px}
 .facts{display:grid;gap:32px}
 .facts h3{font-size:1.375rem;margin-bottom:10px}
 .facts dl div{display:flex;justify-content:space-between;gap:20px;padding-block:9px;border-bottom:1px solid var(--line)}
@@ -261,10 +328,12 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 /* call bar, phones only */
 .bar{position:fixed;inset:auto 0 0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);transform:translateY(105%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
 .bar.on{transform:none;visibility:visible;transition:transform .35s var(--ease)}
-.bar .btn{width:100%}
+.bar{display:flex;gap:10px}
+.bar .btn{flex:1;width:auto;padding-inline:12px}
+.bar .burger{min-height:56px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 @media(min-width:701px),(max-height:500px){.bar{display:none}}
 @media(max-width:700px){
-  nav{display:none}
+  nav .btn{display:none}
   .act .btn,#contact .btn{width:100%}
   .act .ghost{display:none}
   .btn{padding-inline:16px}
@@ -277,7 +346,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   html{scroll-behavior:auto}
   .js .reveal{transform:none;transition:none}
   .bar,.bar.on,.p img,.cap{transition:none!important}
-  .hero picture img,.track>.fill,.track>.fill>svg{animation:none!important}
+  .hero picture img,.track>.fill,.track>.fill>svg,#menu{animation:none!important}
 }
 
 /* small phones held sideways: keep words and button clear of the rider */
@@ -294,11 +363,15 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   <header class="head"><div class="wrap">
     <a class="logo" href="#home" aria-label="Foothills Ranch, back to top"><img src="assets/logo.png" width="425" height="200" alt="Foothills Ranch, Mayer, Arizona"></a>
     <nav aria-label="Main">
-      <a href="#services">Rides</a>
-      <a href="#creek">The trail</a>
-      <a href="#about">About</a>
-      <a href="#contact">Visit</a>
+      <a class="top" href="#home" aria-current="true">Home</a>
+      <a class="top" href="#services">Horseback Riding &amp; Pricing</a>
+      <a class="top" href="#people">Special Requests &amp; Events</a>
+      <a class="top" href="#reviews">Reviews</a>
+      <a class="top" href="#about">About us</a>
+      <a class="top" href="#location">Location</a>
+      <a class="top" href="#talk">Contact us</a>
       <a class="btn" href="tel:+19283790260">Call us</a>
+      <button class="burger" type="button" data-menu aria-haspopup="dialog"><svg class="ham" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2h18M2 8h18M2 14h18"/></svg>Menu</button>
     </nav>
   </div></header>
   <div class="hero">
@@ -318,6 +391,8 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   </div>
 </section>
 
+<div class="intro-ride" id="introRide">
+<div class="s-trail" aria-hidden="true"><div class="s-line"><svg fill="none"><path class="lead-way" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 12"/></svg></div><div class="s-fill"><div><svg fill="none"><path class="lead-way" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 12"/></svg></div></div><div class="s-rider"><span class="shoe"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M7.5 21.5C1.5 13.5 4.5 4 13 4s11.5 9.5 5.5 17.5"/></svg></span></div></div>
 <section id="reviews">
   <div class="wrap">
     <h2 hidden>Reviews</h2>
@@ -359,6 +434,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
     <p class="fine">Ages 5 and up. Most of our horses carry up to 250 lbs. Call us if you’re not sure.</p>
   </div>
 </section>
+</div>
 
 <section id="creek">
   <div class="trail"><div class="frame">
@@ -435,11 +511,11 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   <div class="wrap">
     <figure class="pic reveal"><img loading="lazy" src="assets/horses-2016.jpg" srcset="assets/horses-1200.jpg 1200w, assets/horses-2016.jpg 2016w" sizes="(min-width:1500px) 1360px, 92vw" width="2016" height="1512" alt="Ranch horses in the corral with the Bradshaw Mountains behind them"></figure>
     <div class="visit">
-      <div>
+      <div id="talk">
         <h2>Come see us.</h2>
         <p class="lead">Open 7 days a week, by appointment. Call and we’ll set a time.</p>
         <a class="btn" id="callEnd" href="tel:+19283790260">Call (928) 379-0260</a>
-        <address>7250 S State Route 69<br>Mayer, AZ 86333</address>
+        <address id="location">7250 S State Route 69<br>Mayer, AZ 86333</address>
         <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Foothills+Ranch+Horseback+Riding+Adventures,+7250+AZ-69,+Mayer,+AZ+86333">Get directions</a>
       </div>
       <div class="facts">
@@ -470,8 +546,41 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   <p class="credit">Homepage idea by <a href="https://equocreate.com/">equocreate.com</a> <span>@Myls</span></p>
 </div></footer>
 
-<div class="bar" id="bar"><a class="btn" href="tel:+19283790260">Call (928) 379-0260</a></div>
+<div class="bar" id="bar"><a class="btn" href="tel:+19283790260">Call (928) 379-0260</a><button class="burger" type="button" data-menu aria-haspopup="dialog"><svg class="ham" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2h18M2 8h18M2 14h18"/></svg>Menu</button></div>
 
+<dialog id="menu" aria-label="Menu">
+  <div class="menu-top"><img src="assets/logo.png" width="425" height="200" alt="Foothills Ranch"><button class="burger" type="button" id="menuClose"><svg class="ham" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m5 2 12 12M17 2 5 14"/></svg>Close</button></div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Horseback Riding &amp; Pricing</a></li>
+    <li><a href="#people">Special Requests &amp; Events</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#about">About us</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#talk">Contact us</a></li>
+  </ul>
+  <a class="btn" href="tel:+19283790260">Call (928) 379-0260</a>
+  <template><span class="shoe"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M7.5 21.5C1.5 13.5 4.5 4 13 4s11.5 9.5 5.5 17.5"/></svg></span></template>
+</dialog>
+
+<script>
+// menu
+(function(){
+  var d=document,m=d.getElementById('menu'),links=[].slice.call(m.querySelectorAll('li a')),shoe=m.querySelector('template').content.firstElementChild;
+  if(!m.showModal)return;
+  function open(){
+    // the horseshoe marks where you are on the page
+    var at=links[0],best=-1e9;
+    links.forEach(function(a){var y=d.querySelector(a.hash).getBoundingClientRect().top;if(y<innerHeight*.45&&y>best){best=y;at=a}a.removeAttribute('aria-current')});
+    at.setAttribute('aria-current','true');at.parentNode.prepend(shoe);
+    m.showModal();m.scrollTop=0;
+  }
+  d.querySelectorAll('[data-menu]').forEach(function(b){b.onclick=open});
+  d.getElementById('menuClose').onclick=function(){m.close()};
+  m.addEventListener('click',function(e){if(e.target===m||e.target.closest('a'))m.close()});
+  matchMedia('(min-width:1240px)').addEventListener('change',function(e){if(e.matches&&m.open)m.close()});
+})();
+</script>
 <script>
 (function(){
   if(!('IntersectionObserver' in window))return;
@@ -482,6 +591,52 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   // show the phone call bar only when neither big call button is on screen
   var c=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting});bar.classList.toggle('on',!seen.callTop&&!seen.callEnd)});
   c.observe(d.getElementById('callTop'));c.observe(d.getElementById('callEnd'));
+
+  // S trail: measure the page, then thread the line through the empty space
+  var box=d.getElementById('introRide'),st=box.querySelector('.s-trail'),ss=d.head.appendChild(d.createElement('style'));
+  function drawS(){
+    var o=box.getBoundingClientRect(),R=function(q){var b=box.querySelector(q).getBoundingClientRect();return{l:b.left-o.left,r:b.right-o.left,t:b.top-o.top,b:b.bottom-o.top}},
+        lead=R('.lead'),side=R('.side'),head=R('.rides-head'),mid=R('.p2'),one=R('.p1'),w=innerWidth,H,P;
+    // no two points in a row share an x, so the line is always bending
+    var c=(mid.l+mid.r)/2,R0=R('.rides-head p').l,over=Math.min(c+(mid.r-mid.l)*.2,R0-64),hook=[[over,head.t+(mid.t-head.t)*.36],[c,mid.t]];
+    if(w>=1000){
+      // try a few curves and keep the one with the most room around the words
+      var g=(lead.r+side.l)/2,q=R('.lead figcaption').b,words=[],most=-1e9;H=mid.t;
+      box.querySelectorAll('.score,.quotes blockquote,.quotes figcaption,.rides-head h2,.rides-head p').forEach(function(e){
+        var a=d.createRange();a.selectNodeContents(e);[].forEach.call(a.getClientRects(),function(b){words.push([b.left-o.left,b.top-o.top,b.right-o.left,b.bottom-o.top])})});
+      [.38,.24,.1].forEach(function(sx){[.42,.52,.62].forEach(function(lo){[.2,.32,.44,.56].forEach(function(gy){[.28,.36,.44].forEach(function(bx){[0,.1].forEach(function(ox){[.2,.36,.5].forEach(function(oy){
+        var T=[[side.l+(side.r-side.l)*sx,0],[g,lead.t+(q-lead.t)*gy],[lead.l+(c-lead.l)*bx,q+(head.t-q)*lo],[Math.min(over+(mid.r-mid.l)*ox,R0-56),head.t+(mid.t-head.t)*oy],[c,H]],near=1e9;
+        for(var i=1;i<T.length;i++)for(var s=0;s<=1;s+=.05){
+          var u=1-s,e=3*s*s-2*s*s*s,X=T[i-1][0]+(T[i][0]-T[i-1][0])*e,Y=T[i-1][1]+(T[i][1]-T[i-1][1])*(1.5*s*u*u+1.5*s*s*u+s*s*s);
+          for(var n=0;n<words.length;n++){var b=words[n],D=Math.hypot(Math.max(b[0]-X,0,X-b[2]),Math.max(b[1]-Y,0,Y-b[3]));if(D<near)near=D}
+        }
+        near=Math.min(near,40)-Math.abs(bx-.36)*20-Math.abs(lo-.5)*8-ox*10+sx*4;
+        if(near>most){most=near;P=T}
+      })})})})})});
+    }else{
+      var L=one.l+24,E=box.querySelector('.show').getBoundingClientRect().right-o.left-24,sc=R('.score');
+      var wave=function(x,a,b,out){var n=Math.max(2,Math.round((b-a)/90)),v=[];for(var i=0;i<=n;i++)v.push([x+(i%2?out:0),a+(b-a)*i/n]);return v};
+      P=[[w/2,0]].concat(wave(E,sc.t,lead.b+20,9),wave(L,side.t-4,side.b+24,-9));
+      if(w>=900){H=mid.t;P=P.concat(hook)}
+      else{H=one.t;P.push([E,head.t-24],[E+9,head.t+(head.b-head.t)*.5],[E-34,H])}
+    }
+    var path='M'+P[0],i,k='',n=0,el;
+    for(i=1;i<P.length;i++){var a=P[i-1],b=P[i],y=(a[1]+b[1])/2;path+='C'+[a[0],y,b[0],y,b[0],b[1]].map(function(v){return v.toFixed(1)}).join(' ')}
+    st.querySelectorAll('.lead-way').forEach(function(e){e.setAttribute('d',path);el=e});
+    st.style.setProperty('--sh',H+'px');st.classList.add('drawn');
+    // where the horseshoe is for each bit of scroll
+    var len=el.getTotalLength(),pts=[],N=400;
+    for(i=0;i<=N;i++)pts.push(el.getPointAtLength(len*i/N));
+    for(i=0;i<=100;i++){
+      var Y=H*i/100;while(n<N-1&&pts[n+1].y<Y)n++;
+      var q=pts[n],z=pts[n+1],f=z.y>q.y?Math.min(1,Math.max(0,(Y-q.y)/(z.y-q.y))):1;
+      k+=i+'%{transform:translate('+(q.x+(z.x-q.x)*f).toFixed(1)+'px,'+Y.toFixed(1)+'px)}';
+    }
+    st.style.setProperty('--end','translate('+P[P.length-1][0]+'px,'+H+'px)');
+    ss.textContent='@keyframes s-walk{'+k+'}';
+  }
+  drawS();
+  if(window.ResizeObserver)new ResizeObserver(drawS).observe(box);
 
   // gallery arrows
   var row=d.querySelector('.cards'),prev=d.querySelector('.prev'),next=d.querySelector('.next'),cards=row.children;
@@ -510,7 +665,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
     if(!on){sheet.textContent='';return}
     var u=h/100,run=END*u-cw/2,k='';
     for(var i=0;i<=80;i++)k+=(i*1.25)+'%{transform:translateY('+(yAt((cw/2+(run)*i/80)/u)*u).toFixed(1)+'px)}';
-    sheet.textContent='#creek{--u:'+u+'px;--h:'+h+'px;--w:'+W*u+'px;--long:'+(h+run)+'px}@keyframes along{to{transform:translateX('+(-run)+'px)}}@keyframes bob{'+k+'}';
+    sheet.textContent='#creek{--u:'+u+'px;--h:'+h*.87+'px;--w:'+W*u+'px;--long:'+(h*.87+run*.72)+'px}@keyframes along{to{transform:translateX('+(-run)+'px)}}@keyframes bob{'+k+'}';
   }
   lay();addEventListener('resize',lay);
 })();
