@@ -6,6 +6,15 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Foothills Ranch | Guided trail rides in Mayer, Arizona</title>
 <meta name="description" content="Guided horseback rides in the Bradshaw Mountains with Phyllis and Wes Holmes. Mayer, Arizona. Call (928) 379-0260.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://foothills.equocreate.com/">
+<meta property="og:title" content="A homepage idea for Foothills Ranch">
+<meta property="og:description" content="A design mockup by equocreate.com @Myls">
+<meta property="og:image" content="https://foothills.equocreate.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A rider on a black horse coming down Big Bug Creek">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbfbf9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239c4221'/%3E%3Cpath d='M4 24 12 12l5 6 4-5 7 11z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/young-serif.woff2" as="font" type="font/woff2" crossorigin>
@@ -217,8 +226,16 @@ h1{font-size:clamp(3.25rem,5.4vw,5.25rem);line-height:1.02;max-width:10.2em}
 .about img{border-radius:16px}
 .about h2{font-size:clamp(2.125rem,4vw,3.75rem)}
 .about .txt>p{margin-top:20px;max-width:33em;text-wrap:pretty}
-.todo{padding:16px 18px;border:1.5px dashed #a9a9a2;border-radius:12px;color:var(--muted);font-size:1rem}
-@media(min-width:900px){.about{grid-template-columns:1fr 1.15fr;gap:clamp(48px,7vw,120px);align-items:center}}
+.pair{display:grid;gap:28px;margin-top:24px}
+.pair>p{max-width:33em;text-wrap:pretty}
+.word{border-top:1px solid var(--line);padding-top:24px}
+.word blockquote{font:400 clamp(1.3125rem,1.6vw,1.5rem)/1.34 var(--serif);color:var(--accent);text-wrap:pretty}
+.word figcaption{margin-top:12px;color:var(--muted);font-size:1rem}
+@media(min-width:600px) and (max-width:899px),(min-width:1200px){
+  .pair{grid-template-columns:1fr 1fr;gap:clamp(28px,3vw,48px)}
+  .word{border-top:0;padding-top:0;border-left:1px solid var(--line);padding-left:clamp(28px,3vw,48px)}
+}
+@media(min-width:900px){.about{grid-template-columns:1fr 1.45fr;gap:clamp(40px,5vw,88px);align-items:center}}
 
 .score b{font-variant-numeric:lining-nums}
 
@@ -236,7 +253,10 @@ address{font-style:normal;margin-top:28px}
 @media(min-width:1000px){.visit{grid-template-columns:1fr 1.2fr;gap:clamp(56px,7vw,120px)}}
 
 footer{margin-top:var(--gap);border-top:1px solid var(--line);padding-block:28px;font-size:.9375rem;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 48px}
+.note{max-width:34em;text-wrap:pretty}
+.credit a,.credit span{color:var(--ink);font-weight:600}
+.credit a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
 
 /* call bar, phones only */
 .bar{position:fixed;inset:auto 0 0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);transform:translateY(105%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
@@ -301,8 +321,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
     </a>
     <div class="quotes">
       <figure class="lead reveal">
-        <blockquote>“Phyllis, her husband (sorry I don’t remember your name!!) and Janice, were so accommodating and helpful with my grandfather. I was finally able to get the experience of riding a horse with him!!”</blockquote>
-        <figcaption>Keegan, Google review</figcaption>
+        <blockquote>“What a great experience! It was an absolutely beautiful ride, educational and so much fun!”</blockquote>
+        <figcaption>Danielle, Google review</figcaption>
       </figure>
       <div class="side">
         <figure class="reveal">
@@ -393,8 +413,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
     <div class="txt">
       <h2>“We love horses and we want you to love horses too.”</h2>
       <p class="muted">Phyllis and Wes Holmes, owners</p>
-      <p>This is our family’s ranch, and it’s a working one. We aren’t fancy and we’re not a tourist trap. We’ll match you with a horse that suits how you ride, and help you get to know it before we head out.</p>
-      <p class="todo">[Phyllis and Wes: how did you get started here? Two or three sentences in your own words.]</p>
+      <div class="pair">
+        <p>This is our family’s ranch, and it’s a working one. We aren’t fancy and we’re not a tourist trap. We’ll match you with a horse that suits how you ride, and help you get to know it before we head out.</p>
+        <figure class="word">
+          <blockquote>“You’ll be a genuine cowboy or cowgirl before you leave the ranch, confident that you can handle your horse with a smile on your face.”</blockquote>
+          <figcaption>Foothills Ranch</figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>
@@ -405,7 +430,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
     <div class="visit">
       <div>
         <h2>Come see us.</h2>
-        <p class="lead">Rides are by appointment. Call and we’ll set a time.</p>
+        <p class="lead">Open 7 days a week, by appointment. Call and we’ll set a time.</p>
         <a class="btn" id="callEnd" href="tel:+19283790260">Call (928) 379-0260</a>
         <address>7250 S State Route 69<br>Mayer, AZ 86333</address>
         <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Foothills+Ranch+Horseback+Riding+Adventures,+7250+AZ-69,+Mayer,+AZ+86333">Get directions</a>
@@ -433,7 +458,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
 </section>
 </main>
 
-<footer><div class="wrap"><span>Foothills Ranch, Mayer, Arizona</span><span>Homepage idea by Equo</span></div></footer>
+<footer><div class="wrap">
+  <p class="note">This is a design mockup, made for inspiration. It isn’t the official Foothills Ranch website, and everything here is subject to change.</p>
+  <p class="credit">Homepage idea by <a href="https://equocreate.com/">equocreate.com</a> <span>@Myls</span></p>
+</div></footer>
 
 <div class="bar" id="bar"><a class="btn" href="tel:+19283790260">Call (928) 379-0260</a></div>
 
